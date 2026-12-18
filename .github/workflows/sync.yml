@@ -1,0 +1,43 @@
+name: Sync with the components
+
+# Daily: copies manifest.json from the latest samxtu/plotisha-engine-components,
+# bumps the skill version, re-checks every name, and opens a pull request when
+# anything changed. Review the PR and update the references for new names.
+on:
+  schedule:
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Copy the latest manifest
+        run: |
+          git clone --depth 1 https://github.com/samxtu/plotisha-engine-components.git /tmp/components
+          node scripts/sync-manifest.mjs /tmp/components
+
+      - name: Check names against the new manifest
+        id: check
+        continue-on-error: true
+        run: node scripts/check-names.mjs
+
+      - name: Open a pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: sync/components-manifest
+          commit-message: Sync manifest with plotisha-engine-components
+          title: Sync with the latest Plotisha Engine components
+          body: |
+            The components repository changed its public names (`manifest.json`).
+            Name check: **${{ steps.check.outcome }}**. If it failed, update the references so that they use only the names in the new manifest.
+          delete-branch: true

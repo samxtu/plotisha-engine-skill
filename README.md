@@ -69,7 +69,8 @@ skills/plotisha-engine/
   node scripts/check-names.mjs path/to/your/app/src
   ```
 - CI runs the check on every push, and weekly against the latest components repository, to catch drift.
-- After a components release, run `node scripts/sync-manifest.mjs ../plotisha-engine-components` and update the references for any new names.
+- A daily workflow (`sync.yml`) copies the latest `manifest.json` from the components repository, re-runs the name check and opens a pull request when anything changed. Locally: `node scripts/sync-manifest.mjs ../plotisha-engine-components`.
+- Installs always take the latest `main`, so merging a pull request releases the skill: `npx skills add` and the Claude Code marketplace pick it up.
 
 | Skill | Components | API |
 |---|---|---|
