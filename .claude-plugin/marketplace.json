@@ -1,0 +1,13 @@
+{
+  "name": "plotisha",
+  "owner": { "name": "Plotisha Network Limited", "url": "https://plotisha.tech" },
+  "metadata": { "description": "Plotisha Engine skills for coding agents." },
+  "plugins": [
+    {
+      "name": "plotisha-engine",
+      "source": "./",
+      "description": "Integrate the Plotisha Engine API and <plotisha-map> components into websites.",
+      "version": "0.1.0"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1" # weekly: catch drift from the published components
+
+jobs:
+  names:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Skill uses only real names
+        run: node scripts/check-names.mjs
+
+      - name: Manifest matches the components repository
+        run: |
+          git clone --depth 1 https://github.com/samxtu/plotisha-engine-components.git /tmp/components
+          diff -u /tmp/components/manifest.json skills/plotisha-engine/references/manifest.json
+
+      - name: SKILL.md frontmatter
+        run: |
+          head -1 skills/plotisha-engine/SKILL.md | grep -qx -- "---"
+          grep -q "^name: plotisha-engine$" skills/plotisha-engine/SKILL.md
+          grep -q "^description: " skills/plotisha-engine/SKILL.md

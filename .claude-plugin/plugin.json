@@ -1,0 +1,10 @@
+{
+  "name": "plotisha-engine",
+  "version": "0.1.0",
+  "description": "Integrate Plotisha Engine (land-plot GIS API) and its map components into any website: React, Next.js, Vue, Nuxt, Angular, Svelte or plain HTML.",
+  "author": { "name": "Plotisha Network Limited", "url": "https://plotisha.tech" },
+  "homepage": "https://plotisha.tech/docs/agent-skill",
+  "repository": "https://github.com/samxtu/plotisha-engine-skill",
+  "license": "MIT",
+  "keywords": ["plotisha", "gis", "maps", "real-estate", "land", "web-components", "graphql"]
+}

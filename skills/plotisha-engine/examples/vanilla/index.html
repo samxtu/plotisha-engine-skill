@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Our plots</title>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@plotisha/engine-elements@0.1/dist/cdn/plotisha-engine.js"></script>
+  <style>
+    plotisha-map { --plotisha-height: 560px; --plotisha-color-primary: #1d4ed8; --plotisha-radius: 14px; }
+  </style>
+</head>
+<body>
+  <plotisha-map id="plots" legend></plotisha-map>
+  <p>Last event: <output id="last-event">none</output></p>
+  <script type="module">
+    const map = document.getElementById("plots");
+    const lastEvent = document.getElementById("last-event");
+    map.config = {
+      apiKey: "YOUR_PUBLISHABLE_KEY", // pk_test_… or pk_live_…
+      project: "kibaoni-chunya-mjini-chokaa-chunya-plots",
+      details: { fields: ["price", "areaSize", "plotUsage", "location", "paymentTemplate"] },
+      ctas: [
+        { id: "buy", label: "I want this plot", action: { type: "inquiry", inquiryType: "PLOT_PURCHASE" } },
+        { id: "visit", label: "Book a site visit", variant: "outline", action: { type: "inquiry", inquiryType: "SITE_VISIT" } },
+        { id: "contact", label: "Contact us", variant: "ghost", action: { type: "event" }, showFor: ["AVAILABLE", "RESERVED"] },
+      ],
+    };
+    for (const name of ["plotisha-ready", "plotisha-plot-select", "plotisha-inquiry-success", "plotisha-error"]) {
+      map.addEventListener(name, () => (lastEvent.textContent = name));
+    }
+    map.addEventListener("plotisha-cta-click", (e) => {
+      if (e.detail.ctaId === "contact") lastEvent.textContent = `contact: plot ${e.detail.plot.plotNumber}`;
+    });
+  </script>
+</body>
+</html>
